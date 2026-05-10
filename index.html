@@ -1,0 +1,1424 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Module mLRS TX/RX - Bộ module kết nối điều khiển và telemetry cho hệ FPV/RC, hỗ trợ CRSF/SBUS, cấu hình dễ dàng qua USB Type-C.">
+    <meta name="keywords" content="mLRS, TX, RX, FPV, RC, CRSF, SBUS, drone, telemetry, flight controller">
+    <meta name="author" content="mLRS Module">
+    <meta name="robots" content="index, follow">
+    
+    <meta property="og:title" content="Module mLRS TX/RX cho hệ FPV & RC">
+    <meta property="og:description" content="Kết nối ổn định, hỗ trợ CRSF/SBUS, cấu hình dễ dàng qua USB Type-C và app mLRS Configurator.">
+    <meta property="og:type" content="product">
+    
+    <title>Module mLRS TX/RX - Kết nối FPV & RC | mLRS Module</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="container header-content">
+            <a href="#" class="logo">
+                <span class="logo-icon">◇</span>
+                <span class="logo-text">mLRS <span class="logo-accent">Module</span></span>
+            </a>
+            
+            <nav class="nav" id="nav">
+                <a href="#products" class="nav-link">Sản phẩm</a>
+                <a href="#specs" class="nav-link">Thông số</a>
+                <a href="#guide" class="nav-link">Hướng dẫn</a>
+                <a href="#config" class="nav-link">Cấu hình</a>
+                <a href="#pricing" class="nav-link">Đặt mua</a>
+            </nav>
+            
+            <div class="header-actions">
+                <button class="cart-btn" id="cartBtn" aria-label="Giỏ hàng">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="9" cy="21" r="1"></circle>
+                        <circle cx="20" cy="21" r="1"></circle>
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                    </svg>
+                    <span class="cart-count" id="cartCount">0</span>
+                </button>
+                <a href="#pricing" class="btn btn-primary header-cta">Mua ngay</a>
+            </div>
+            
+            <button class="nav-toggle" id="navToggle" aria-label="Mở menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-particles" id="particles"></div>
+        <div class="container hero-container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <span class="badge-dot"></span>
+                    Module thế hệ mới
+                </div>
+                <h1 class="hero-title">
+                    Module mLRS <span class="highlight">TX/RX</span><br>
+                    cho hệ <span class="highlight">FPV & RC</span>
+                </h1>
+                <p class="hero-description">
+                    Kết nối ổn định, hỗ trợ <strong>CRSF/SBUS</strong>, cấu hình dễ dàng qua 
+                    <strong>USB Type-C</strong> và app <strong>mLRS Configurator</strong>.
+                </p>
+                <div class="hero-actions">
+                    <a href="#pricing" class="btn btn-primary btn-lg">
+                        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="9" cy="21" r="1"></circle>
+                            <circle cx="20" cy="21" r="1"></circle>
+                            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                        </svg>
+                        Đặt mua ngay
+                    </a>
+                    <a href="#guide" class="btn btn-secondary btn-lg">
+                        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                            <polyline points="14 2 14 8 20 8"></polyline>
+                            <line x1="16" y1="13" x2="8" y2="13"></line>
+                            <line x1="16" y1="17" x2="8" y2="17"></line>
+                        </svg>
+                        Xem tài liệu
+                    </a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <span class="stat-value">5V-8.4V</span>
+                        <span class="stat-label">Nguồn vào</span>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat">
+                        <span class="stat-value">CRSF/SBUS</span>
+                        <span class="stat-label">Giao tiếp</span>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat">
+                        <span class="stat-value">USB-C</span>
+                        <span class="stat-label">Cấu hình</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Hero Product Showcase -->
+            <div class="hero-showcase">
+                <div class="showcase-glow"></div>
+                <div class="showcase-main">
+                    <div class="product-frame">
+                        <div class="frame-corner top-left"></div>
+                        <div class="frame-corner top-right"></div>
+                        <div class="frame-corner bottom-left"></div>
+                        <div class="frame-corner bottom-right"></div>
+                        <div class="product-images">
+                            <div class="product-image active" data-index="0">
+                                <img src="pic/1.png" alt="mLRS Module TX" loading="eager">
+                            </div>
+                            <div class="product-image" data-index="1">
+                                <img src="pic/2.png" alt="mLRS Module RX" loading="lazy">
+                            </div>
+                            <div class="product-image" data-index="2">
+                                <img src="pic/3.png" alt="mLRS Module Detail" loading="lazy">
+                            </div>
+                        </div>
+                        <div class="product-nav">
+                            <button class="nav-dot active" data-index="0"></button>
+                            <button class="nav-dot" data-index="1"></button>
+                            <button class="nav-dot" data-index="2"></button>
+                        </div>
+                    </div>
+                </div>
+                <div class="showcase-features">
+                    <div class="feature-chip">
+                        <span class="chip-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                                <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+                            </svg>
+                        </span>
+                        <span>Bind nhanh</span>
+                    </div>
+                    <div class="feature-chip">
+                        <span class="chip-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="2" y="6" width="20" height="12" rx="2"></rect>
+                                <path d="M12 12h.01"></path>
+                            </svg>
+                        </span>
+                        <span>CRSF/SBUS</span>
+                    </div>
+                    <div class="feature-chip">
+                        <span class="chip-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+                                <line x1="12" y1="18" x2="12.01" y2="18"></line>
+                            </svg>
+                        </span>
+                        <span>USB-C</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll Indicator -->
+        <div class="scroll-indicator">
+            <span>Cuộn xuống</span>
+            <div class="scroll-arrow">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="section benefits" id="products">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Tính năng</span>
+                <h2 class="section-title">Tại sao chọn mLRS Module?</h2>
+                <p class="section-desc">
+                    Được thiết kế cho hệ thống FPV/RC chuyên nghiệp với độ ổn định cao và dễ sử dụng.
+                </p>
+            </div>
+            
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+                        </svg>
+                    </div>
+                    <h3 class="benefit-title">Kết nối TX/RX nhanh chóng</h3>
+                    <p class="benefit-desc">
+                        Chỉ cần nhấn giữ nút Bind, hai module tự động nhận diện và liên kết với nhau trong vài giây.
+                    </p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="2" y="6" width="20" height="12" rx="2"></rect>
+                            <path d="M12 12h.01"></path>
+                            <path d="M17 12h.01"></path>
+                            <path d="M7 12h.01"></path>
+                        </svg>
+                    </div>
+                    <h3 class="benefit-title">Hỗ trợ CRSF/SBUS</h3>
+                    <p class="benefit-desc">
+                        Tương thích hoàn toàn với giao thức CRSF và SBUS, kết nối trực tiếp với hầu hết transmitter và flight controller.
+                    </p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+                            <line x1="12" y1="18" x2="12.01" y2="18"></line>
+                        </svg>
+                    </div>
+                    <h3 class="benefit-title">Cấu hình qua PC/Phone</h3>
+                    <p class="benefit-desc">
+                        Kết nối qua USB Type-C và sử dụng app mLRS Configurator trên máy tính hoặc điện thoại để tùy chỉnh chi tiết.
+                    </p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="3"></circle>
+                            <path d="M12 1v6m0 6v10"></path>
+                            <path d="M16.24 7.76l-4.24 4.24-4.24-4.24"></path>
+                            <path d="M16.24 16.24l-4.24-4.24-4.24 4.24"></path>
+                            <path d="M1 12h6m6 0h10"></path>
+                            <path d="M7.76 7.76L12 12l4.24-4.24"></path>
+                            <path d="M7.76 16.24L12 12l4.24 4.24"></path>
+                        </svg>
+                    </div>
+                    <h3 class="benefit-title">Kết nối đa dạng</h3>
+                    <p class="benefit-desc">
+                        Phù hợp kết nối Flight Controller, Transmitter và hỗ trợ Mavlink đầy đủ cho telemetry.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pinout Section -->
+    <section class="section specs" id="specs">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Thông số kỹ thuật</span>
+                <h2 class="section-title">Sơ đồ chân kết nối (Pinout)</h2>
+                <p class="section-desc">
+                    Chi tiết các chân kết nối trên Module TX và Module RX.
+                </p>
+            </div>
+            
+            <div class="pinout-container">
+                <!-- TX Module -->
+                <div class="pinout-card">
+                    <div class="pinout-header">
+                        <span class="pinout-badge">TX Module</span>
+                        <span class="pinout-type">Transmitter Module</span>
+                    </div>
+                    <div class="pinout-image">
+                        <img src="pic/pinout-tx.png" alt="Sơ đồ chân TX Module" loading="lazy">
+                    </div>
+                    <div class="pinout-body">
+                        <div class="pin-group">
+                            <div class="pin-group-label">Nguồn</div>
+                            <div class="pin-list">
+                                <div class="pin-item">
+                                    <span class="pin-name">GND</span>
+                                    <span class="pin-desc">Chân nối đất</span>
+                                </div>
+                                <div class="pin-item pin-power">
+                                    <span class="pin-name">IN 5-8.4V</span>
+                                    <span class="pin-desc">Nguồn vào 5V - 8.4V</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="pin-group">
+                            <div class="pin-group-label">Tín hiệu</div>
+                            <div class="pin-list">
+                                <div class="pin-item">
+                                    <span class="pin-name">CRSF</span>
+                                    <span class="pin-desc">ExpressLRS Protocol</span>
+                                </div>
+                                <div class="pin-item">
+                                    <span class="pin-name">SBUS</span>
+                                    <span class="pin-desc">Serial Bus</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="pin-group">
+                            <div class="pin-group-label">UART</div>
+                            <div class="pin-list">
+                                <div class="pin-item">
+                                    <span class="pin-name">TX</span>
+                                    <span class="pin-desc">Truyền dữ liệu</span>
+                                </div>
+                                <div class="pin-item">
+                                    <span class="pin-name">RX</span>
+                                    <span class="pin-desc">Nhận dữ liệu</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="pin-group">
+                            <div class="pin-group-label">Kết nối</div>
+                            <div class="pin-list">
+                                <div class="pin-item pin-usb">
+                                    <span class="pin-name">USB-C</span>
+                                    <span class="pin-desc">Cấu hình & UART</span>
+                                </div>
+                                <div class="pin-item">
+                                    <span class="pin-name">BIND</span>
+                                    <span class="pin-desc">Nút liên kết</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="pinout-visual">
+                        <div class="connector">
+                            <div class="connector-pin">GND</div>
+                            <div class="connector-pin pin-active">5-8.4V</div>
+                            <div class="connector-pin">CRSF</div>
+                            <div class="connector-pin">SBUS</div>
+                            <div class="connector-pin">TX</div>
+                            <div class="connector-pin">RX</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RX Module -->
+                <div class="pinout-card">
+                    <div class="pinout-header">
+                        <span class="pinout-badge">RX Module</span>
+                        <span class="pinout-type">Receiver Module</span>
+                    </div>
+                    <div class="pinout-image">
+                        <img src="pic/pinout-rx.png" alt="Sơ đồ chân RX Module" loading="lazy">
+                    </div>
+                    <div class="pinout-body">
+                        <div class="pin-group">
+                            <div class="pin-group-label">Nguồn</div>
+                            <div class="pin-list">
+                                <div class="pin-item">
+                                    <span class="pin-name">GND</span>
+                                    <span class="pin-desc">Chân nối đất</span>
+                                </div>
+                                <div class="pin-item pin-power">
+                                    <span class="pin-name">IN 5-8.4V</span>
+                                    <span class="pin-desc">Nguồn vào 5V - 8.4V</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="pin-group">
+                            <div class="pin-group-label">Tín hiệu</div>
+                            <div class="pin-list">
+                                <div class="pin-item">
+                                    <span class="pin-name">3V3</span>
+                                    <span class="pin-desc">Output 3.3V</span>
+                                </div>
+                                <div class="pin-item">
+                                    <span class="pin-name">Single-Out</span>
+                                    <span class="pin-desc">Single Output</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="pin-group">
+                            <div class="pin-group-label">UART</div>
+                            <div class="pin-list">
+                                <div class="pin-item">
+                                    <span class="pin-name">TX</span>
+                                    <span class="pin-desc">Truyền dữ liệu</span>
+                                </div>
+                                <div class="pin-item">
+                                    <span class="pin-name">RX</span>
+                                    <span class="pin-desc">Nhận dữ liệu</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="pin-group">
+                            <div class="pin-group-label">Mavlink</div>
+                            <div class="pin-list">
+                                <div class="pin-item">
+                                    <span class="pin-name">Mavlink IN</span>
+                                    <span class="pin-desc">Mavlink Input</span>
+                                </div>
+                                <div class="pin-item">
+                                    <span class="pin-name">Mavlink OUT</span>
+                                    <span class="pin-desc">Mavlink Output</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="pin-group">
+                            <div class="pin-group-label">Kết nối</div>
+                            <div class="pin-list">
+                                <div class="pin-item pin-usb">
+                                    <span class="pin-name">USB-C</span>
+                                    <span class="pin-desc">Cấu hình & UART</span>
+                                </div>
+                                <div class="pin-item">
+                                    <span class="pin-name">BIND</span>
+                                    <span class="pin-desc">Nút liên kết</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="pinout-visual">
+                        <div class="connector">
+                            <div class="connector-pin">GND</div>
+                            <div class="connector-pin pin-active">5-8.4V</div>
+                            <div class="connector-pin">3V3</div>
+                            <div class="connector-pin">TX</div>
+                            <div class="connector-pin">RX</div>
+                            <div class="connector-pin pin-mav">MavIN</div>
+                            <div class="connector-pin pin-mav">MavOUT</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Specs Table -->
+            <div class="specs-table-container">
+                <h3 class="specs-title">Thông số kỹ thuật chi tiết</h3>
+                <table class="specs-table">
+                    <thead>
+                        <tr>
+                            <th>Thông số</th>
+                            <th>Giá trị</th>
+                            <th>Ghi chú</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Nguồn vào</td>
+                            <td>5V - 8.4V</td>
+                            <td>DC, có bảo vệ ngược</td>
+                        </tr>
+                        <tr>
+                            <td>Giao tiếp</td>
+                            <td>SBUS, CRSF</td>
+                            <td>Hỗ trợ đồng thời</td>
+                        </tr>
+                        <tr>
+                            <td>UART</td>
+                            <td>TX, RX</td>
+                            <td>3.3V logic level</td>
+                        </tr>
+                        <tr>
+                            <td>Mavlink</td>
+                            <td>Input/Output</td>
+                            <td>Telemetry đầy đủ</td>
+                        </tr>
+                        <tr>
+                            <td>Cổng kết nối</td>
+                            <td>USB Type-C</td>
+                            <td>Cấu hình & UART</td>
+                        </tr>
+                        <tr>
+                            <td>LED trạng thái</td>
+                            <td>3 màu</td>
+                            <td>Xanh dương, đỏ, xanh lá</td>
+                        </tr>
+                        <tr>
+                            <td>Nút Bind</td>
+                            <td>Có</td>
+                            <td>Kết nối TX/RX</td>
+                        </tr>
+                        <tr>
+                            <td>Kích thước</td>
+                            <td>40 x 25 mm</td>
+                            <td>Module nhỏ gọn</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bind Guide Section -->
+    <section class="section guide" id="guide">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Hướng dẫn</span>
+                <h2 class="section-title">Liên kết Module TX và Module RX</h2>
+                <p class="section-desc">
+                    Quy trình Bind đơn giản, chỉ cần vài bước là hai module tự động nhận diện và kết nối.
+                </p>
+            </div>
+
+            <div class="bind-flow">
+                <div class="bind-step">
+                    <div class="step-number">01</div>
+                    <div class="step-content">
+                        <div class="step-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M5 12.55a11 11 0 0 1 14.08 0"></path>
+                                <path d="M1.42 9a16 16 0 0 1 21.16 0"></path>
+                                <path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path>
+                                <line x1="12" y1="20" x2="12.01" y2="20"></line>
+                            </svg>
+                        </div>
+                        <h4 class="step-title">Cấp nguồn cho module</h4>
+                        <p class="step-desc">Kết nối nguồn 5V - 8.4V cho cả hai module TX và RX. Đảm bảo nguồn cấp ổn định.</p>
+                    </div>
+                    <div class="step-visual">
+                        <div class="mini-module">
+                            <div class="mini-led"></div>
+                            <div class="mini-btn">BIND</div>
+                        </div>
+                        <span class="power-indicator">⚡</span>
+                    </div>
+                </div>
+
+                <div class="bind-connector">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                        <polyline points="19 12 12 19 5 12"></polyline>
+                    </svg>
+                </div>
+
+                <div class="bind-step">
+                    <div class="step-number">02</div>
+                    <div class="step-content">
+                        <div class="step-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                                <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                            </svg>
+                        </div>
+                        <h4 class="step-title">Nhấn giữ nút Bind</h4>
+                        <p class="step-desc">Nhấn và giữ nút <strong>BIND</strong> trên module cho đến khi LED xanh dương và đỏ nhấp nháy luân phiên.</p>
+                    </div>
+                    <div class="step-visual">
+                        <div class="led-animation">
+                            <div class="led-blink blue"></div>
+                            <div class="led-blink red"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bind-connector">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                        <polyline points="19 12 12 19 5 12"></polyline>
+                    </svg>
+                </div>
+
+                <div class="bind-step">
+                    <div class="step-number">03</div>
+                    <div class="step-content">
+                        <div class="step-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="3" width="7" height="7"></rect>
+                                <rect x="14" y="3" width="7" height="7"></rect>
+                                <rect x="14" y="14" width="7" height="7"></rect>
+                                <rect x="3" y="14" width="7" height="7"></rect>
+                            </svg>
+                        </div>
+                        <h4 class="step-title">Lặp lại cho module còn lại</h4>
+                        <p class="step-desc">Làm tương tự cho module thứ hai. Không bắt buộc làm TX hay RX trước, miễn là cả hai cùng vào chế độ Bind.</p>
+                    </div>
+                    <div class="step-visual">
+                        <div class="dual-modules">
+                            <div class="mini-module">
+                                <div class="mini-led blink"></div>
+                                <div class="mini-btn">BIND</div>
+                            </div>
+                            <div class="mini-module">
+                                <div class="mini-led blink"></div>
+                                <div class="mini-btn">BIND</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bind-connector">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                        <polyline points="19 12 12 19 5 12"></polyline>
+                    </svg>
+                </div>
+
+                <div class="bind-step bind-success">
+                    <div class="step-number">04</div>
+                    <div class="step-content">
+                        <div class="step-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                                <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                            </svg>
+                        </div>
+                        <h4 class="step-title">Liên kết thành công</h4>
+                        <p class="step-desc">Khi liên kết thành công, LED chuyển sang trạng thái ổn định (sáng đều một màu). Hai module đã sẵn sàng hoạt động.</p>
+                    </div>
+                    <div class="step-visual">
+                        <div class="success-led">
+                            <div class="led-solid green"></div>
+                            <span class="success-text">OK</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bind-note">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="12" y1="16" x2="12" y2="12"></line>
+                    <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                </svg>
+                <p><strong>Lưu ý:</strong> Sau khi Bind thành công, hai module sẽ tự động kết nối mỗi khi bật nguồn. Nếu cần Bind lại, chỉ cần lặp lại các bước trên.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hardware Connection Section -->
+    <section class="section connections" id="connections">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Kết nối</span>
+                <h2 class="section-title">Kết nối phần cứng</h2>
+                <p class="section-desc">
+                    Hướng dẫn chi tiết cách kết nối module với các thiết bị khác nhau trong hệ thống FPV/RC.
+                </p>
+            </div>
+
+            <div class="tabs-container">
+                <div class="tabs">
+                    <button class="tab-btn active" data-tab="fc">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect>
+                            <rect x="9" y="9" width="6" height="6"></rect>
+                            <line x1="9" y1="1" x2="9" y2="4"></line>
+                            <line x1="15" y1="1" x2="15" y2="4"></line>
+                            <line x1="9" y1="20" x2="9" y2="23"></line>
+                            <line x1="15" y1="20" x2="15" y2="23"></line>
+                            <line x1="20" y1="9" x2="23" y2="9"></line>
+                            <line x1="20" y1="14" x2="23" y2="14"></line>
+                            <line x1="1" y1="9" x2="4" y2="9"></line>
+                            <line x1="1" y1="14" x2="4" y2="14"></line>
+                        </svg>
+                        RX với Flight Controller
+                    </button>
+                    <button class="tab-btn" data-tab="tx">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"></path>
+                            <path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"></path>
+                            <circle cx="12" cy="12" r="2"></circle>
+                            <path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"></path>
+                            <path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"></path>
+                        </svg>
+                        TX với Transmitter
+                    </button>
+                    <button class="tab-btn" data-tab="pc">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                            <line x1="8" y1="21" x2="16" y2="21"></line>
+                            <line x1="12" y1="17" x2="12" y2="21"></line>
+                        </svg>
+                        TX với PC/Phone
+                    </button>
+                </div>
+
+                <div class="tab-content active" id="tab-fc">
+                    <div class="connection-with-image">
+                        <div class="connection-image">
+                            <img src="pic/connection-rx-fc.png" alt="Kết nối RX với Flight Controller" loading="lazy">
+                        </div>
+                        <div class="connection-detail">
+                            <div class="connection-steps">
+                                <h4>Các bước kết nối RX với Flight Controller:</h4>
+                                <ol class="step-list">
+                                    <li>
+                                        <strong>Kết nối nguồn:</strong> Cấp nguồn cho RX module đúng mức <strong>5V - 8.4V</strong>. Không vượt quá mức cho phép.
+                                    </li>
+                                    <li>
+                                        <strong>Kết nối GND:</strong> Nối chân GND giữa RX module và Flight Controller để đảm bảo điện áp tham chiếu chung.
+                                    </li>
+                                    <li>
+                                        <strong>Kết nối tín hiệu:</strong> Tùy cấu hình Flight Controller, kết nối CRSF hoặc SBUS theo yêu cầu.
+                                    </li>
+                                    <li>
+                                        <strong>Kiểm tra UART:</strong> Nếu dùng telemetry, đảm bảo kết nối đúng chân TX/RX của UART.
+                                    </li>
+                                    <li>
+                                        <strong>Bind module:</strong> Sau khi kết nối hoàn tất, thực hiện Bind với TX module để hoàn thành.
+                                    </li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="tab-tx">
+                    <div class="connection-with-image">
+                        <div class="connection-image">
+                            <img src="pic/connection-tx-transmitter.png" alt="Kết nối TX với Transmitter" loading="lazy">
+                        </div>
+                        <div class="connection-detail">
+                            <div class="connection-steps">
+                                <h4>Các bước kết nối TX với Transmitter:</h4>
+                                <ol class="step-list">
+                                    <li>
+                                        <strong>Kết nối TX Module:</strong> Gắn TX Module vào cổng module trên Transmitter (JR bay hoặc nano bay).
+                                    </li>
+                                    <li>
+                                        <strong>Sử dụng CRSF OUT:</strong> Kết nối chân CRSF OUT trên transmitter với chân CRSF trên TX Module.
+                                    </li>
+                                    <li>
+                                        <strong>Cấp nguồn:</strong> Đảm bảo cấp nguồn đúng mức <strong>5V - 8.4V</strong> từ transmitter.
+                                    </li>
+                                    <li>
+                                        <strong>Kết nối GND:</strong> Đảm bảo dây GND được nối chung giữa transmitter và TX Module.
+                                    </li>
+                                    <li>
+                                        <strong>Cài đặt LUA:</strong> Tải và cài đặt LUA script trên transmitter để cấu hình chi tiết.
+                                    </li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="tab-pc">
+                    <div class="connection-with-image">
+                        <div class="connection-image">
+                            <img src="pic/connection-tx-laptop.png" alt="Kết nối TX với Laptop" loading="lazy">
+                        </div>
+                        <div class="connection-detail">
+                            <div class="connection-steps">
+                                <h4>Các bước kết nối TX với PC/Phone:</h4>
+                                <ol class="step-list">
+                                    <li>
+                                        <strong>Kết nối USB Type-C:</strong> Sử dụng cáp USB Type-C để kết nối module với PC hoặc điện thoại.
+                                    </li>
+                                    <li>
+                                        <strong>Vào chế độ cấu hình:</strong> Nhấn giữ nút <strong>BIND</strong>, sau đó kết nối USB. Thả nút BIND ngay khi kết nối thành công.
+                                    </li>
+                                    <li>
+                                        <strong>Mở ứng dụng:</strong> Khởi động <strong>mLRS Configurator</strong> trên PC hoặc điện thoại.
+                                    </li>
+                                    <li>
+                                        <strong>Kết nối trong app:</strong> Bấm nút <strong>Connect</strong> trong ứng dụng để bắt đầu cấu hình.
+                                    </li>
+                                    <li>
+                                        <strong>Tùy chỉnh:</strong> Thay đổi các thông số theo nhu cầu và lưu cấu hình.
+                                    </li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Transmitter Setup Section -->
+    <section class="section transmitter-setup" id="transmitter-setup">
+        <div class="container">
+            <div class="setup-grid">
+                <div class="setup-content">
+                    <span class="section-tag">Cài đặt</span>
+                    <h2 class="section-title">Cài đặt Transmitter</h2>
+                    <p class="section-desc">
+                        Để sử dụng Module mLRS với transmitter, bạn cần bật chế độ CRSF OUT và cài đặt LUA script trên transmitter.
+                    </p>
+                    
+                    <div class="setup-steps">
+                        <div class="setup-step">
+                            <div class="setup-step-number">1</div>
+                            <div class="setup-step-content">
+                                <h4>Bật CRSF OUT</h4>
+                                <p>Vào menu cài đặt transmitter và bật chế độ CRSF OUT để xuất tín hiệu CRSF qua cổng module.</p>
+                            </div>
+                        </div>
+                        <div class="setup-step">
+                            <div class="setup-step-number">2</div>
+                            <div class="setup-step-content">
+                                <h4>Tải LUA Script</h4>
+                                <p>Tải LUA script từ GitHub repository chính thức của mLRS để cấu hình chi tiết trên transmitter.</p>
+                            </div>
+                        </div>
+                        <div class="setup-step">
+                            <div class="setup-step-number">3</div>
+                            <div class="setup-step-content">
+                                <h4>Copy vào SD Card</h4>
+                                <p>Copy file LUA script vào thư mục /SCRIPTS/TOOLS trên SD card của transmitter.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="https://github.com/olliw42/mLRS/tree/v1.3.04-pre-release/lua" target="_blank" rel="noopener noreferrer" class="btn btn-download">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="7 10 12 15 17 10"></polyline>
+                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                        </svg>
+                        Tải LUA Script
+                    </a>
+                </div>
+                
+                <div class="setup-visual">
+                    <div class="transmitter-illustration">
+                        <div class="transmitter-body">
+                            <div class="tx-screen">
+                                <span class="screen-text">CRSF OUT: ON</span>
+                            </div>
+                            <div class="tx-sticks">
+                                <div class="stick left-stick"></div>
+                                <div class="stick right-stick"></div>
+                            </div>
+                            <div class="tx-buttons">
+                                <div class="tx-btn"></div>
+                                <div class="tx-btn"></div>
+                                <div class="tx-btn"></div>
+                            </div>
+                        </div>
+                        <div class="module-slot">
+                            <div class="slot-label">JR / Nano Bay</div>
+                            <div class="inserted-module">
+                                <span>TX Module</span>
+                                <div class="module-mini-led"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Configuration Section -->
+    <section class="section config" id="config">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Cấu hình</span>
+                <h2 class="section-title">Cấu hình Module bằng mLRS Configurator</h2>
+                <p class="section-desc">
+                    Ứng dụng mLRS Configurator cho phép bạn tùy chỉnh các thông số của module một cách trực quan và dễ dàng.
+                </p>
+            </div>
+
+            <div class="config-guide">
+                <div class="config-steps">
+                    <h4>Các bước vào chế độ cấu hình:</h4>
+                    <div class="config-step-list">
+                        <div class="config-step">
+                            <span class="config-step-num">1</span>
+                            <div class="config-step-text">
+                                <strong>Nhấn giữ nút BIND</strong> trên module.
+                            </div>
+                        </div>
+                        <div class="config-step">
+                            <span class="config-step-num">2</span>
+                            <div class="config-step-text">
+                                <strong>Kết nối module</strong> với PC qua cổng USB Type-C.
+                            </div>
+                        </div>
+                        <div class="config-step">
+                            <span class="config-step-num">3</span>
+                            <div class="config-step-text">
+                                <strong>Nhanh chóng thả tay</strong> khỏi nút Bind.
+                            </div>
+                        </div>
+                        <div class="config-step">
+                            <span class="config-step-num">4</span>
+                            <div class="config-step-text">
+                                <strong>Mở app</strong> mLRS Configurator và bấm <strong>Connect</strong>.
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="https://github.com/mountianVn/mLRS-Configurator" target="_blank" rel="noopener noreferrer" class="btn btn-download">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="7 10 12 15 17 10"></polyline>
+                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                        </svg>
+                        Tải mLRS Configurator
+                    </a>
+                </div>
+
+                <div class="config-preview">
+                    <div class="preview-tabs">
+                        <button class="preview-tab active" data-preview="app">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+                                <line x1="12" y1="18" x2="12.01" y2="18"></line>
+                            </svg>
+                            App Config
+                        </button>
+                        <button class="preview-tab" data-preview="cli">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="4 17 10 11 4 5"></polyline>
+                                <line x1="12" y1="19" x2="20" y2="19"></line>
+                            </svg>
+                            CLI Mode
+                        </button>
+                    </div>
+                    <div class="preview-content active" id="preview-app">
+                        <img src="pic/config-app.png" alt="mLRS Configurator App" loading="lazy">
+                        <div class="preview-caption">
+                            <span class="caption-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <line x1="12" y1="16" x2="12" y2="12"></line>
+                                    <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                                </svg>
+                            </span>
+                            Giao diện mLRS Configurator trên PC/Phone
+                        </div>
+                    </div>
+                    <div class="preview-content" id="preview-cli">
+                        <img src="pic/config-cli.png" alt="mLRS CLI Configuration" loading="lazy">
+                        <div class="preview-caption">
+                            <span class="caption-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="4 17 10 11 4 5"></polyline>
+                                    <line x1="12" y1="19" x2="20" y2="19"></line>
+                                </svg>
+                            </span>
+                            Chế độ cấu hình CLI Command Line
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="section pricing" id="pricing">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Bảng giá</span>
+                <h2 class="section-title">Chọn gói sản phẩm</h2>
+                <p class="section-desc">
+                    Các gói sản phẩm được thiết kế linh hoạt, phù hợp với mọi nhu cầu của bạn.
+                </p>
+            </div>
+
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <span class="pricing-badge">Cơ bản</span>
+                        <h3 class="pricing-name">Module TX</h3>
+                        <p class="pricing-desc">Module phát dành cho transmitter</p>
+                    </div>
+                    <div class="pricing-image">
+                        <img src="pic/1.png" alt="Module TX" onerror="this.style.display='none'">
+                    </div>
+                    <div class="pricing-body">
+                        <ul class="pricing-features">
+                            <li>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                                Kết nối Transmitter
+                            </li>
+                            <li>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                                Hỗ trợ CRSF/SBUS
+                            </li>
+                            <li>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                                USB Type-C cấu hình
+                            </li>
+                            <li>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                                LED trạng thái
+                            </li>
+                        </ul>
+                        <div class="pricing-price">
+                            <span class="price-label">Giá</span>
+                            <span class="price-value">Liên hệ</span>
+                        </div>
+                    </div>
+                    <div class="pricing-footer">
+                        <button class="btn btn-outline" onclick="addToCart('Module TX', 'Module phát dành cho transmitter', 'Liên hệ', 'pic/1.png')">Thêm vào giỏ</button>
+                        <a href="https://www.facebook.com/profile.php?id=61589504673045" target="_blank" class="btn btn-text">Tư vấn kỹ thuật</a>
+                    </div>
+                </div>
+
+                <div class="pricing-card featured">
+                    <div class="pricing-badge-popular">Phổ biến</div>
+                    <div class="pricing-header">
+                        <span class="pricing-badge">Phổ biến</span>
+                        <h3 class="pricing-name">Module RX</h3>
+                        <p class="pricing-desc">Module thu dành cho Flight Controller</p>
+                    </div>
+                    <div class="pricing-image">
+                        <img src="pic/5.png" alt="Module RX" onerror="this.style.display='none'">
+                    </div>
+                    <div class="pricing-body">
+                        <ul class="pricing-features">
+                            <li>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                                Kết nối Flight Controller
+                            </li>
+                            <li>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                                Hỗ trợ Mavlink
+                            </li>
+                            <li>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                                UART TX/RX
+                            </li>
+                            <li>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                                USB Type-C cấu hình
+                            </li>
+                            <li>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                                LED trạng thái
+                            </li>
+                        </ul>
+                        <div class="pricing-price">
+                            <span class="price-label">Giá</span>
+                            <span class="price-value">Liên hệ</span>
+                        </div>
+                    </div>
+                    <div class="pricing-footer">
+                        <button class="btn btn-primary" onclick="addToCart('Module RX', 'Module thu dành cho Flight Controller', 'Liên hệ', 'pic/5.png')">Thêm vào giỏ</button>
+                        <a href="https://www.facebook.com/profile.php?id=61589504673045" target="_blank" class="btn btn-text">Tư vấn kỹ thuật</a>
+                    </div>
+                </div>
+
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <span class="pricing-badge">Combo</span>
+                        <h3 class="pricing-name">Combo TX + RX</h3>
+                        <p class="pricing-desc">Bộ đầy đủ cho hệ thống hoàn chỉnh</p>
+                    </div>
+                    <div class="pricing-image combo-image">
+                        <img src="pic/1.png" alt="Combo TX + RX" onerror="this.style.display='none'">
+                    </div>
+                    <div class="pricing-body">
+                        <ul class="pricing-features">
+                            <li>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                                1x Module TX
+                            </li>
+                            <li>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                                1x Module RX
+                            </li>
+                            <li>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                                Đã Bind sẵn
+                            </li>
+                            <li>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                                Tiết kiệm chi phí
+                            </li>
+                        </ul>
+                        <div class="pricing-price">
+                            <span class="price-label">Giá</span>
+                            <span class="price-value">Liên hệ</span>
+                        </div>
+                    </div>
+                    <div class="pricing-footer">
+                        <button class="btn btn-outline" onclick="addToCart('Combo TX + RX', 'Bộ đầy đủ - Đã Bind sẵn', 'Liên hệ', 'pic/1.png')">Thêm vào giỏ</button>
+                        <a href="https://www.facebook.com/profile.php?id=61589504673045" target="_blank" class="btn btn-text">Tư vấn kỹ thuật</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="section faq" id="faq">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">FAQ</span>
+                <h2 class="section-title">Câu hỏi thường gặp</h2>
+                <p class="section-desc">
+                    Giải đáp những thắc mắc phổ biến về sản phẩm mLRS Module.
+                </p>
+            </div>
+
+            <div class="faq-list">
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>Module dùng nguồn bao nhiêu volt?</span>
+                        <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Module mLRS hỗ trợ nguồn vào từ <strong>5V đến 8.4V DC</strong>. Điện áp phù hợp nhất là 5V hoặc 2S LiPo (7.4V). Không nên cấp nguồn vượt quá 8.4V để tránh hư hỏng module.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>Module có hỗ trợ giao thức CRSF không?</span>
+                        <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Có, module hỗ trợ đầy đủ giao thức <strong>CRSF (ExpressLRS)</strong> và <strong>SBUS</strong>. Bạn có thể chọn giao thức phù hợp với thiết bị của mình khi cấu hình qua app hoặc LUA script.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>Có thể cấu hình bằng điện thoại được không?</span>
+                        <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Có hoàn toàn có thể. Bạn chỉ cần kết nối module với điện thoại qua <strong>USB OTG</strong> và sử dụng app <strong>mLRS Configurator</strong>. Ứng dụng tương thích với cả Android và iOS (qua adapter USB-C to Lightning).</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>Làm sao để vào chế độ Bind giữa TX và RX?</span>
+                        <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Để vào chế độ Bind, bạn <strong>nhấn giữ nút BIND</strong> trên module cho đến khi LED xanh dương và đỏ nhấp nháy luân phiên. Thực hiện tương tự trên cả hai module TX và RX. Không cần làm theo thứ tự, miễn là cả hai cùng vào chế độ Bind.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>Cần tải LUA script ở đâu?</span>
+                        <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Bạn có thể tải LUA script chính thức từ GitHub repository của mLRS tại đường dẫn: <a href="https://github.com/olliw42/mLRS/tree/v1.3.04-pre-release/lua" target="_blank" rel="noopener">github.com/olliw42/mLRS</a>. Sau đó copy vào thư mục <strong>/SCRIPTS/TOOLS</strong> trên SD card của transmitter.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>Module có hỗ trợ Mavlink không?</span>
+                        <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Có, Module RX hỗ trợ đầy đủ <strong>Mavlink Input/Output</strong> qua các chân UART. Điều này cho phép truyền dữ liệu telemetry đầy đủ giữa Flight Controller và transmitter, hiển thị thông tin bay trực tiếp trên màn hình OSD.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section contact" id="contact">
+        <div class="container">
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <span class="section-tag">Liên hệ</span>
+                    <h2 class="section-title">Đặt mua hoặc tư vấn</h2>
+                    <p class="section-desc">
+                        Liên hệ với chúng tôi qua các kênh bên dưới để được tư vấn về sản phẩm và đặt hàng.
+                    </p>
+                    
+                    <div class="contact-methods">
+                        <a href="https://t.me/+PskrNAnaPCA1NjY1" target="_blank" rel="noopener" class="contact-item">
+                            <div class="contact-icon telegram">
+                                <svg viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+                                </svg>
+                            </div>
+                            <div class="contact-details">
+                                <span class="contact-label">Telegram</span>
+                                <span class="contact-value">mLRS VN Group</span>
+                            </div>
+                        </a>
+                        
+                        <a href="https://www.facebook.com/profile.php?id=61589504673045" target="_blank" rel="noopener" class="contact-item">
+                            <div class="contact-icon facebook">
+                                <svg viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                                </svg>
+                            </div>
+                            <div class="contact-details">
+                                <span class="contact-label">Facebook</span>
+                                <span class="contact-value">Mavlink Mlrs</span>
+                            </div>
+                        </a>
+                        
+                        <a href="mailto:mavlink-mlrs@gmail.com" class="contact-item">
+                            <div class="contact-icon email">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                                    <polyline points="22,6 12,13 2,6"></polyline>
+                                </svg>
+                            </div>
+                            <div class="contact-details">
+                                <span class="contact-label">Email</span>
+                                <span class="contact-value">mavlink-mlrs@gmail.com</span>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="contact-form-container">
+                    <form class="contact-form" id="contactForm">
+                        <h3 class="form-title">Gửi yêu cầu</h3>
+                        <div class="form-group">
+                            <label for="name">Họ và tên</label>
+                            <input type="text" id="name" name="name" placeholder="Nhập họ và tên của bạn" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Số điện thoại</label>
+                            <input type="tel" id="phone" name="phone" placeholder="09xx xxx xxx" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="product">Sản phẩm quan tâm</label>
+                            <select id="product" name="product">
+                                <option value="tx">Module TX</option>
+                                <option value="rx">Module RX</option>
+                                <option value="combo">Combo TX + RX</option>
+                                <option value="other">Khác</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Nội dung</label>
+                            <textarea id="message" name="message" rows="4" placeholder="Nhập nội dung yêu cầu của bạn..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="22" y1="2" x2="11" y2="13"></line>
+                                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                            </svg>
+                            Gửi yêu cầu
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#" class="logo">
+                        <span class="logo-icon">◇</span>
+                        <span class="logo-text">mLRS <span class="logo-accent">Module</span></span>
+                    </a>
+                    <p class="footer-desc">
+                        Module kết nối điều khiển và telemetry cho hệ FPV/RC chuyên nghiệp.
+                    </p>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Liên kết nhanh</h4>
+                    <ul>
+                        <li><a href="#products">Sản phẩm</a></li>
+                        <li><a href="#specs">Thông số kỹ thuật</a></li>
+                        <li><a href="#guide">Hướng dẫn</a></li>
+                        <li><a href="#config">Cấu hình</a></li>
+                        <li><a href="#pricing">Đặt mua</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Hỗ trợ</h4>
+                    <ul>
+                        <li><a href="#faq">Câu hỏi thường gặp</a></li>
+                        <li><a href="#contact">Liên hệ</a></li>
+                        <li><a href="https://github.com/olliw42/mLRS" target="_blank" rel="noopener">GitHub mLRS</a></li>
+                        <li><a href="https://github.com/mountianVn/mLRS-Configurator" target="_blank" rel="noopener">mLRS Configurator</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Tài nguyên</h4>
+                    <ul>
+                        <li><a href="https://github.com/olliw42/mLRS/tree/v1.3.04-pre-release/lua" target="_blank" rel="noopener">LUA Script</a></li>
+                        <li><a href="#transmitter-setup">Cài đặt Transmitter</a></li>
+                        <li><a href="#connections">Kết nối phần cứng</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 mLRS Module. Tất cả quyền được bảo lưu.</p>
+                <div class="footer-social">
+                    <a href="https://t.me/+PskrNAnaPCA1NjY1" target="_blank" rel="noopener" aria-label="Telegram">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+                        </svg>
+                    </a>
+                    <a href="https://www.facebook.com/profile.php?id=61589504673045" target="_blank" rel="noopener" aria-label="Facebook">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                        </svg>
+                    </a>
+                    <a href="mailto:mavlink-mlrs@gmail.com" aria-label="Email">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                            <polyline points="22,6 12,13 2,6"></polyline>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <button class="scroll-top" id="scrollTop" aria-label="Cuộn lên đầu trang">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="18 15 12 9 6 15"></polyline>
+        </svg>
+    </button>
+
+    <!-- Cart Modal -->
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-overlay" id="cartOverlay"></div>
+        <div class="cart-content">
+            <div class="cart-header">
+                <h3 class="cart-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="9" cy="21" r="1"></circle>
+                        <circle cx="20" cy="21" r="1"></circle>
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                    </svg>
+                    Giỏ hàng
+                </h3>
+                <button class="cart-close" id="cartClose" aria-label="Đóng giỏ hàng">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <div class="cart-body" id="cartBody">
+                <div class="cart-empty" id="cartEmpty">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <circle cx="9" cy="21" r="1"></circle>
+                        <circle cx="20" cy="21" r="1"></circle>
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                    </svg>
+                    <p>Giỏ hàng trống</p>
+                    <span>Chọn sản phẩm để thêm vào giỏ hàng</span>
+                </div>
+                <div class="cart-items" id="cartItems"></div>
+            </div>
+            <div class="cart-footer" id="cartFooter">
+                <div class="cart-summary">
+                    <div class="summary-row">
+                        <span>Tổng sản phẩm:</span>
+                        <span id="cartTotalItems">0</span>
+                    </div>
+                    <div class="summary-row summary-total">
+                        <span>Tổng cộng:</span>
+                        <span id="cartTotalPrice">Liên hệ</span>
+                    </div>
+                </div>
+                <button class="btn btn-primary btn-full" id="checkoutBtn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                        <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                    </svg>
+                    Đặt hàng ngay
+                </button>
+                <p class="cart-note">Chúng tôi sẽ liên hệ xác nhận đơn hàng qua Zalo/Facebook</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <div class="toast-content">
+            <svg class="toast-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                <polyline points="22 4 12 14.01 9 11.01"></polyline>
+            </svg>
+            <span class="toast-message">Gửi yêu cầu thành công!</span>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
