@@ -1874,10 +1874,19 @@ h1, h2, h3, h4, h5, h6 {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
     gap: 24px;
+<<<<<<< HEAD
+    align-items: stretch;
+=======
+>>>>>>> 7ce67352c09d5a5f195d03f9ebafcdba3a57c5be
 }
 
 .pricing-card {
     position: relative;
+<<<<<<< HEAD
+    display: flex;
+    flex-direction: column;
+=======
+>>>>>>> 7ce67352c09d5a5f195d03f9ebafcdba3a57c5be
     background: var(--bg-card);
     border: 1px solid var(--border-light);
     border-radius: var(--radius-lg);
@@ -1940,6 +1949,13 @@ h1, h2, h3, h4, h5, h6 {
 .pricing-image {
     padding: 20px;
     background: var(--bg-dark);
+<<<<<<< HEAD
+    min-height: 160px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+=======
+>>>>>>> 7ce67352c09d5a5f195d03f9ebafcdba3a57c5be
 }
 
 .pricing-image img {
@@ -1950,11 +1966,21 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .pricing-image.combo-image img {
+<<<<<<< HEAD
+    height: 120px;
+=======
     height: 150px;
+>>>>>>> 7ce67352c09d5a5f195d03f9ebafcdba3a57c5be
 }
 
 .pricing-body {
     padding: 24px 32px;
+<<<<<<< HEAD
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+=======
+>>>>>>> 7ce67352c09d5a5f195d03f9ebafcdba3a57c5be
 }
 
 .pricing-features {
@@ -1962,6 +1988,10 @@ h1, h2, h3, h4, h5, h6 {
     flex-direction: column;
     gap: 12px;
     margin-bottom: 24px;
+<<<<<<< HEAD
+    flex: 1;
+=======
+>>>>>>> 7ce67352c09d5a5f195d03f9ebafcdba3a57c5be
 }
 
 .pricing-features li {

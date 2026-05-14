@@ -383,6 +383,16 @@ function updateCartUI() {
     }
 }
 
+<<<<<<< HEAD
+function formatPrice(price) {
+    if (typeof price === 'string' && isNaN(price)) {
+        return price;
+    }
+    return parseInt(price).toLocaleString('vi-VN') + 'đ';
+}
+
+=======
+>>>>>>> 7ce67352c09d5a5f195d03f9ebafcdba3a57c5be
 function renderCartItems() {
     cartItems.innerHTML = cart.map((item, index) => `
         <div class="cart-item" data-index="${index}">
@@ -392,7 +402,11 @@ function renderCartItems() {
             <div class="cart-item-info">
                 <span class="cart-item-name">${item.name}</span>
                 <span class="cart-item-desc">${item.desc}</span>
+<<<<<<< HEAD
+                <span class="cart-item-price">${formatPrice(item.price)}</span>
+=======
                 <span class="cart-item-price">${item.price}</span>
+>>>>>>> 7ce67352c09d5a5f195d03f9ebafcdba3a57c5be
             </div>
             <button class="cart-item-remove" onclick="removeFromCart(${index})">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -404,6 +418,24 @@ function renderCartItems() {
     `).join('');
     
     cartTotalItems.textContent = cart.length;
+<<<<<<< HEAD
+    updateCartTotal();
+}
+
+function updateCartTotal() {
+    const cartTotalPrice = document.getElementById('cartTotalPrice');
+    const total = cart.reduce((sum, item) => {
+        const price = parseInt(item.price);
+        return sum + (isNaN(price) ? 0 : price);
+    }, 0);
+    
+    if (total > 0) {
+        cartTotalPrice.textContent = total.toLocaleString('vi-VN') + 'đ';
+    } else {
+        cartTotalPrice.textContent = 'Liên hệ';
+    }
+=======
+>>>>>>> 7ce67352c09d5a5f195d03f9ebafcdba3a57c5be
 }
 
 function addToCart(name, desc, price, image = 'pic/1.png') {
@@ -450,13 +482,26 @@ function initCart() {
     
     checkoutBtn.addEventListener('click', () => {
         if (cart.length > 0) {
+<<<<<<< HEAD
+            const itemsList = cart.map((item, i) => `${i + 1}. ${item.name} - ${formatPrice(item.price)}\n   - ${item.desc}`).join('\n');
+            const total = cart.reduce((sum, item) => {
+                const price = parseInt(item.price);
+                return sum + (isNaN(price) ? 0 : price);
+            }, 0);
+            const totalFormatted = total > 0 ? total.toLocaleString('vi-VN') + 'đ' : 'Liên hệ';
+=======
             const itemsList = cart.map((item, i) => `${i + 1}. ${item.name}\n   - ${item.desc}`).join('\n');
+>>>>>>> 7ce67352c09d5a5f195d03f9ebafcdba3a57c5be
             const message = `🛒 YÊU CẦU ĐẶT HÀNG - mLRS Module
 
 📦 Sản phẩm đặt mua:
 ${itemsList}
 
+<<<<<<< HEAD
+💰 Tổng cộng: ${totalFormatted}
+=======
 📊 Tổng cộng: ${cart.length} sản phẩm
+>>>>>>> 7ce67352c09d5a5f195d03f9ebafcdba3a57c5be
 
 📱 Thông tin liên hệ:
 - Họ tên: _______________
