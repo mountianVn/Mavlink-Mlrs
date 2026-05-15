@@ -383,7 +383,6 @@ function updateCartUI() {
     }
 }
 
-<<<<<<< HEAD
 function formatPrice(price) {
     if (typeof price === 'string' && isNaN(price)) {
         return price;
@@ -391,8 +390,6 @@ function formatPrice(price) {
     return parseInt(price).toLocaleString('vi-VN') + 'đ';
 }
 
-=======
->>>>>>> 7ce67352c09d5a5f195d03f9ebafcdba3a57c5be
 function renderCartItems() {
     cartItems.innerHTML = cart.map((item, index) => `
         <div class="cart-item" data-index="${index}">
@@ -402,11 +399,7 @@ function renderCartItems() {
             <div class="cart-item-info">
                 <span class="cart-item-name">${item.name}</span>
                 <span class="cart-item-desc">${item.desc}</span>
-<<<<<<< HEAD
                 <span class="cart-item-price">${formatPrice(item.price)}</span>
-=======
-                <span class="cart-item-price">${item.price}</span>
->>>>>>> 7ce67352c09d5a5f195d03f9ebafcdba3a57c5be
             </div>
             <button class="cart-item-remove" onclick="removeFromCart(${index})">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -418,7 +411,6 @@ function renderCartItems() {
     `).join('');
     
     cartTotalItems.textContent = cart.length;
-<<<<<<< HEAD
     updateCartTotal();
 }
 
@@ -434,9 +426,8 @@ function updateCartTotal() {
     } else {
         cartTotalPrice.textContent = 'Liên hệ';
     }
-=======
->>>>>>> 7ce67352c09d5a5f195d03f9ebafcdba3a57c5be
 }
+
 
 function addToCart(name, desc, price, image = 'pic/1.png') {
     const existingIndex = cart.findIndex(item => item.name === name);
@@ -462,6 +453,13 @@ window.removeFromCart = function(index) {
 function openCart() {
     cartModal.classList.add('active');
     document.body.style.overflow = 'hidden';
+    
+    // Auto-fill customer info if logged in
+    const currentUser = getCurrentUser();
+    if (currentUser) {
+        document.getElementById('customerName').value = currentUser.name || '';
+        document.getElementById('customerPhone').value = currentUser.phone || '';
+    }
 }
 
 function closeCart() {
@@ -482,31 +480,36 @@ function initCart() {
     
     checkoutBtn.addEventListener('click', () => {
         if (cart.length > 0) {
-<<<<<<< HEAD
+            // Get customer info
+            const customerName = document.getElementById('customerName').value.trim();
+            const customerPhone = document.getElementById('customerPhone').value.trim();
+            const customerAddress = document.getElementById('customerAddress').value.trim();
+            
+            // Validate required fields
+            if (!customerName || !customerPhone) {
+                showToast('Vui lòng nhập họ tên và số điện thoại!', 'error');
+                document.getElementById('customerName').focus();
+                return;
+            }
+            
             const itemsList = cart.map((item, i) => `${i + 1}. ${item.name} - ${formatPrice(item.price)}\n   - ${item.desc}`).join('\n');
             const total = cart.reduce((sum, item) => {
                 const price = parseInt(item.price);
                 return sum + (isNaN(price) ? 0 : price);
             }, 0);
             const totalFormatted = total > 0 ? total.toLocaleString('vi-VN') + 'đ' : 'Liên hệ';
-=======
-            const itemsList = cart.map((item, i) => `${i + 1}. ${item.name}\n   - ${item.desc}`).join('\n');
->>>>>>> 7ce67352c09d5a5f195d03f9ebafcdba3a57c5be
+            
             const message = `🛒 YÊU CẦU ĐẶT HÀNG - mLRS Module
 
 📦 Sản phẩm đặt mua:
 ${itemsList}
 
-<<<<<<< HEAD
 💰 Tổng cộng: ${totalFormatted}
-=======
-📊 Tổng cộng: ${cart.length} sản phẩm
->>>>>>> 7ce67352c09d5a5f195d03f9ebafcdba3a57c5be
 
-📱 Thông tin liên hệ:
-- Họ tên: _______________
-- SĐT: _______________
-- Địa chỉ: _______________
+👤 THÔNG TIN GIAO HÀNG:
+🌐 Họ tên: ${customerName}
+📞 SĐT: ${customerPhone}
+📍 Địa chỉ: ${customerAddress || 'Chưa cung cấp'}
 
 Cảm ơn quý khách!`;
 
@@ -525,6 +528,7 @@ Cảm ơn quý khách!`;
     
     updateCartUI();
 }
+
 function initProductSlider() {
     const productImages = document.querySelectorAll('.product-image');
     const navDots = document.querySelectorAll('.nav-dot');
@@ -662,6 +666,300 @@ function initializeEventListeners() {
 }
 
 // ============================================
+// Authentication System
+// ============================================
+const AUTH_KEY = 'mlrsUsers';
+const CURRENT_USER_KEY = 'mlrsCurrentUser';
+
+// Get all users from localStorage
+function getUsers() {
+    return JSON.parse(localStorage.getItem(AUTH_KEY)) || [];
+}
+
+// Save users to localStorage
+function saveUsers(users) {
+    localStorage.setItem(AUTH_KEY, JSON.stringify(users));
+}
+
+// Get current logged in user
+function getCurrentUser() {
+    return JSON.parse(localStorage.getItem(CURRENT_USER_KEY)) || null;
+}
+
+// Set current user (login)
+function setCurrentUser(user) {
+    localStorage.setItem(CURRENT_USER_KEY, JSON.stringify(user));
+}
+
+// Clear current user (logout)
+function clearCurrentUser() {
+    localStorage.removeItem(CURRENT_USER_KEY);
+}
+
+// Register new user
+function registerUser(name, email, phone, password) {
+    const users = getUsers();
+    
+    // Check if email already exists
+    if (users.find(u => u.email === email)) {
+        return { success: false, message: 'Email đã được sử dụng!' };
+    }
+    
+    // Create new user
+    const newUser = {
+        id: Date.now().toString(),
+        name,
+        email,
+        phone,
+        password, // In production, this should be hashed!
+        createdAt: new Date().toISOString()
+    };
+    
+    users.push(newUser);
+    saveUsers(users);
+    
+    // Auto login after register
+    setCurrentUser(newUser);
+    
+    return { success: true, message: 'Đăng ký thành công!', user: newUser };
+}
+
+// Login user
+function loginUser(email, password) {
+    const users = getUsers();
+    const user = users.find(u => u.email === email && u.password === password);
+    
+    if (user) {
+        setCurrentUser(user);
+        return { success: true, message: 'Đăng nhập thành công!', user };
+    }
+    
+    return { success: false, message: 'Email hoặc mật khẩu không đúng!' };
+}
+
+// Logout user
+function logoutUser() {
+    clearCurrentUser();
+    updateAuthUI();
+    showToast('Đã đăng xuất!');
+}
+
+// Update auth UI based on login state
+function updateAuthUI() {
+    const authBtn = document.getElementById('authBtn');
+    const authBtnText = document.getElementById('authBtnText');
+    const userDropdown = document.getElementById('userDropdown');
+    const headerUserName = document.getElementById('headerUserName');
+
+    const currentUser = getCurrentUser();
+
+    if (currentUser) {
+        // User is logged in - hide auth button, show user dropdown
+        authBtn.classList.add('hidden');
+        userDropdown.classList.add('active');
+        headerUserName.textContent = currentUser.name;
+    } else {
+        // User is not logged in - show auth button, hide user dropdown
+        authBtn.classList.remove('hidden');
+        userDropdown.classList.remove('active');
+        authBtnText.textContent = 'Đăng nhập';
+    }
+}
+
+// Open auth modal
+function openAuthModal(mode = 'login') {
+    const authModal = document.getElementById('authModal');
+    const loginForm = document.getElementById('loginForm');
+    const registerForm = document.getElementById('registerForm');
+    const authUserInfo = document.getElementById('authUserInfo');
+    const authTitle = document.getElementById('authTitle');
+    
+    const currentUser = getCurrentUser();
+    
+    if (currentUser) {
+        // Show user info
+        loginForm.style.display = 'none';
+        registerForm.style.display = 'none';
+        authUserInfo.style.display = 'block';
+        authTitle.textContent = 'Tài khoản';
+        document.getElementById('userName').textContent = currentUser.name;
+        document.getElementById('userEmail').textContent = currentUser.email;
+    } else {
+        // Show login or register form
+        authUserInfo.style.display = 'none';
+        if (mode === 'register') {
+            loginForm.style.display = 'none';
+            registerForm.style.display = 'block';
+            authTitle.textContent = 'Đăng ký';
+        } else {
+            loginForm.style.display = 'block';
+            registerForm.style.display = 'none';
+            authTitle.textContent = 'Đăng nhập';
+        }
+    }
+    
+    authModal.classList.add('active');
+    document.body.style.overflow = 'hidden';
+}
+
+// Close auth modal
+function closeAuthModal() {
+    const authModal = document.getElementById('authModal');
+    authModal.classList.remove('active');
+    document.body.style.overflow = '';
+    
+    // Reset forms
+    document.getElementById('loginForm').reset();
+    document.getElementById('registerForm').reset();
+}
+
+// Toggle dropdown menu
+function toggleUserDropdown() {
+    const userDropdown = document.getElementById('userDropdown');
+    userDropdown.classList.toggle('active');
+}
+
+// Close dropdown when clicking outside
+function closeUserDropdown(e) {
+    const userDropdown = document.getElementById('userDropdown');
+    if (userDropdown.classList.contains('active') && !userDropdown.contains(e.target)) {
+        userDropdown.classList.remove('active');
+    }
+}
+
+// Initialize auth functionality
+function initAuth() {
+    // Auth modal elements
+    const authBtn = document.getElementById('authBtn');
+    const authModal = document.getElementById('authModal');
+    const authOverlay = document.getElementById('authOverlay');
+    const authClose = document.getElementById('authClose');
+    const showRegister = document.getElementById('showRegister');
+    const showLogin = document.getElementById('showLogin');
+    const loginForm = document.getElementById('loginForm');
+    const registerForm = document.getElementById('registerForm');
+    const logoutBtn = document.getElementById('logoutBtn');
+    const headerLogoutBtn = document.getElementById('headerLogoutBtn');
+    const userDropdownBtn = document.getElementById('userDropdownBtn');
+    const viewProfile = document.getElementById('viewProfile');
+    const headerUserMenu = document.querySelector('.header-user-menu');
+    
+    // Only initialize if authBtn exists (page has auth features)
+    if (!authBtn || !authModal) return;
+    
+    // Open auth modal
+    authBtn.addEventListener('click', () => openAuthModal('login'));
+    
+    // Close auth modal
+    authClose.addEventListener('click', closeAuthModal);
+    authOverlay.addEventListener('click', closeAuthModal);
+    
+    // Toggle between login/register
+    showRegister.addEventListener('click', (e) => {
+        e.preventDefault();
+        openAuthModal('register');
+    });
+    
+    showLogin.addEventListener('click', (e) => {
+        e.preventDefault();
+        openAuthModal('login');
+    });
+    
+    // Handle login form submit
+    loginForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = document.getElementById('loginEmail').value.trim();
+        const password = document.getElementById('loginPassword').value;
+        
+        const result = loginUser(email, password);
+        
+        if (result.success) {
+            showToast(result.message);
+            closeAuthModal();
+            updateAuthUI();
+        } else {
+            showToast(result.message, 'error');
+        }
+    });
+    
+    // Handle register form submit
+    registerForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('registerName').value.trim();
+        const email = document.getElementById('registerEmail').value.trim();
+        const phone = document.getElementById('registerPhone').value.trim();
+        const password = document.getElementById('registerPassword').value;
+        const confirmPassword = document.getElementById('registerConfirmPassword').value;
+        
+        // Validate password match
+        if (password !== confirmPassword) {
+            showToast('Mật khẩu xác nhận không khớp!', 'error');
+            return;
+        }
+        
+        // Validate password length
+        if (password.length < 6) {
+            showToast('Mật khẩu phải có ít nhất 6 ký tự!', 'error');
+            return;
+        }
+        
+        const result = registerUser(name, email, phone, password);
+        
+        if (result.success) {
+            showToast(result.message);
+            closeAuthModal();
+            updateAuthUI();
+        } else {
+            showToast(result.message, 'error');
+        }
+    });
+    
+    // Handle logout buttons
+    logoutBtn.addEventListener('click', () => {
+        logoutUser();
+    });
+    
+    headerLogoutBtn.addEventListener('click', () => {
+        toggleUserDropdown();
+        logoutUser();
+    });
+    
+    // Toggle user dropdown (with event stopPropagation)
+    userDropdownBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleUserDropdown();
+    });
+    
+    // Prevent dropdown menu clicks from closing dropdown
+    if (headerUserMenu) {
+        headerUserMenu.addEventListener('click', (e) => {
+            e.stopPropagation();
+        });
+    }
+    
+    // View profile
+    viewProfile.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        toggleUserDropdown();
+        openAuthModal('profile');
+    });
+    
+    // Close dropdown when clicking outside
+    document.addEventListener('click', closeUserDropdown);
+    
+    // Close modal on Escape
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            closeAuthModal();
+        }
+    });
+    
+    // Initial UI update
+    updateAuthUI();
+}
+
+// ============================================
 // Initialize Application
 // ============================================
 function init() {
@@ -685,6 +983,9 @@ function init() {
     
     // Cart functionality
     initCart();
+    
+    // Auth functionality
+    initAuth();
     
     // Performance
     measurePerformance();
@@ -713,5 +1014,7 @@ window.mLRSWebsite = {
     scrollToTop,
     closeMobileNav,
     initProductSlider,
-    initConfigPreview
+    initConfigPreview,
+    getCurrentUser,
+    updateAuthUI
 };
